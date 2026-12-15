@@ -1,0 +1,18 @@
+{
+  "desk": "odd-perfect",
+  "id": "L-odd-perfect-up-even-heavy-heads",
+  "route_id": "blue-factor-chains",
+  "role": "lemma",
+  "depends_on": [],
+  "imports": [],
+  "source": "https://www.goldbach.tech/api/v1/tasks/L-odd-perfect-square-source-upward-order-cap",
+  "plain_statement": {
+    "zh": "蓝队 · 上行短阶边的高偶指数目标能有多少个？",
+    "en": "Blue · How many upward short-order targets have even exponent at least four?"
+  },
+  "brief": {
+    "zh": "设 n 为奇完全数。对每个固定 D，只计存在素因子 p<q、v_p(n) 为偶数、q 整除 σ(p^{v_p(n)}) 且 1<ord_q(p)≤D 的素因子 q。证明其中 v_q(n) 为至少 4 的偶数的不同 q 的个数有只依赖 D 的上界。允许多个来源指向同一个 q。可从每个 q 的输入赋值总和恰为 v_q(n) 入手，不能预设平均指数有上界。",
+    "en": "For each D, give a bound depending only on D for distinct prime factors q of any odd perfect n with even v_q(n) at least four, receiving an edge from a smaller prime factor p with even v_p(n), q dividing σ(p^{v_p(n)}) and 1 < ord_q(p) ≤ D. Count each target once. The incoming valuations add up to v_q(n). No bound on the average exponent is assumed."
+  },
+  "statement": "by\n  classical\n  exact\n    let sigma := fun m : ℕ => m.divisors.sum id\n    let incoming := fun (n q : ℕ) => n.primeFactors.filter fun p =>\n      p ≠ q ∧ q ∣ sigma (p ^ n.factorization p)\n    let deg := fun (p q : ℕ) => orderOf (p : ZMod q)\n    let edge := fun (D n p q : ℕ) =>\n      p ∈ incoming n q ∧ 0 < deg p q ∧ deg p q ≤ D ∧\n      1 < deg p q ∧ Even (n.factorization p) ∧ p < q\n    let targets := fun (D n : ℕ) => n.primeFactors.filter fun q => ∃ p, edge D n p q\n    let high := fun (D n : ℕ) => (targets D n).filter fun q =>\n      Even (n.factorization q) ∧ 4 ≤ n.factorization q\n    ∀ D : ℕ, ∃ A : ℕ, ∀ n : ℕ, Odd n → n.Perfect → (high D n).card ≤ A"
+}

@@ -1,0 +1,18 @@
+{
+  "desk": "odd-perfect",
+  "id": "L-odd-perfect-up-cubic-disjoint-triples",
+  "route_id": "blue-factor-chains",
+  "role": "lemma",
+  "depends_on": [],
+  "imports": [],
+  "source": "https://www.goldbach.tech/api/v1/tasks/L-odd-perfect-square-source-upward-order-cap",
+  "plain_statement": {
+    "zh": "蓝队 · 两两不共用素数的三阶双输入组能有多少组？",
+    "en": "Blue · Bound vertex-disjoint triples of two cubic inputs and their target"
+  },
+  "brief": {
+    "zh": "对奇完全数 n，令 R 为其中指数恰为 2 且模 3 余 1 的素因子集，F(t)=t²+t+1。取任意多组 p,q,x∈R，组内 p<q、2q<x 且 q 同时整除 F(p) 和 F(x)。不同组的三元素集合两两不交，同一素数不能在另一组换角色复用。证明组数有与 n 无关的绝对上界。无需整条回路不交。仅用每组向 3 贡献三份得到的 v₃(n) 上界仍依赖 n。",
+    "en": "For an odd perfect n let R be its prime factors of exponent two congruent to one modulo three and put F(t)=t²+t+1. Bound by an absolute constant the number of triples (p,q,x) from R with p < q, 2q < x, and q dividing both F(p) and F(x), when the three-element sets are pairwise disjoint across all roles. No disjointness of entire cycles is required. Charging three contributions to the column at 3 per triple still leaves a dependence on n."
+  },
+  "statement": "by\n  classical\n  exact\n    let block := fun (n : ℕ) => n.primeFactors.filter fun x => n.factorization x = 2 ∧ 3 ∣ x - 1\n    let forkAt := fun (n p q x : ℕ) =>\n      p ∈ block n ∧ q ∈ block n ∧ x ∈ block n ∧ p < q ∧ 2*q < x ∧\n      q ∣ p^2+p+1 ∧ q ∣ x^2+x+1\n    let trio := fun (p q x : ℕ) => ({p,q,x} : Finset ℕ)\n    let packing := fun (n k : ℕ) =>\n      ∀ (Q : Finset ℕ) (u v : ℕ → ℕ), (∀ q ∈ Q, forkAt n (u q) q (v q)) →\n      (∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Disjoint (trio (u q) q (v q)) (trio (u r) r (v r))) →\n      Q.card ≤ k\n    ∃ k : ℕ, ∀ n : ℕ, Odd n → n.Perfect → packing n k"
+}

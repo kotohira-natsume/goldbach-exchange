@@ -1,0 +1,18 @@
+{
+  "desk": "odd-perfect",
+  "id": "L-odd-perfect-up-cubic-finite-reduction",
+  "route_id": "blue-factor-chains",
+  "role": "lemma",
+  "depends_on": [],
+  "imports": [],
+  "source": "https://www.goldbach.tech/api/v1/tasks/L-odd-perfect-square-source-upward-order-cap",
+  "plain_statement": {
+    "zh": "蓝队 · 由极小目标与不交三元组导出上行短阶目标的有限计数界",
+    "en": "Blue · A finite count of upward targets from small-target and disjoint-triple bounds"
+  },
+  "brief": {
+    "zh": "给定奇完全数 n、阶上限 D 和整数 m≥2、k≥0。按题面定义 R 和双输入三元组 (p,q,x)。设每个 x 对应满足 q^m≤x 的目标数小于 m，且两两不共用素数的三元组至多 k 组。证明 |T_D|≤1+|H_D|+|B_D|+9mk，其中 H_D 计偶指数至少 4 的目标，B_D 计指数 2 且有 R 外输入的目标。两个假设只针对给定 n。可结合逐列赋值、三阶根间距、行乘积和极大不交族。",
+    "en": "Fix an odd perfect n, an order cutoff D and integers m ≥ 2, k ≥ 0. Use the cubic triples specified in the statement. If each larger input x has fewer than m targets with q^m ≤ x, and every vertex-disjoint family has size at most k, prove |T_D| ≤ 1 + |H_D| + |B_D| + 9mk. Here H_D counts targets with even exponent at least four, and B_D counts exponent-two targets with an input outside R. Both assumptions are local to n. Use column valuations, cubic root spacing, a product bound and a maximal disjoint family."
+  },
+  "statement": "by\n  classical\n  exact\n    let sigma := fun m : ℕ => m.divisors.sum id\n    let incoming := fun (n q : ℕ) => n.primeFactors.filter fun p =>\n      p ≠ q ∧ q ∣ sigma (p ^ n.factorization p)\n    let deg := fun (p q : ℕ) => orderOf (p : ZMod q)\n    let edge := fun (D n p q : ℕ) =>\n      p ∈ incoming n q ∧ 0 < deg p q ∧ deg p q ≤ D ∧\n      1 < deg p q ∧ Even (n.factorization p) ∧ p < q\n    let targets := fun (D n : ℕ) => n.primeFactors.filter fun q => ∃ p, edge D n p q\n    let block := fun (n : ℕ) => n.primeFactors.filter fun x => n.factorization x = 2 ∧ 3 ∣ x - 1\n    let high := fun (D n : ℕ) => (targets D n).filter fun q =>\n      Even (n.factorization q) ∧ 4 ≤ n.factorization q\n    let rim := fun (D n : ℕ) => (targets D n).filter fun q =>\n      n.factorization q = 2 ∧ ∃ y ∈ incoming n q, y ∉ block n\n    let forkAt := fun (n p q x : ℕ) =>\n      p ∈ block n ∧ q ∈ block n ∧ x ∈ block n ∧ p < q ∧ 2*q < x ∧\n      q ∣ p^2+p+1 ∧ q ∣ x^2+x+1\n    let fan := fun (n x : ℕ) => (block n).filter fun q => ∃ p, forkAt n p q x\n    let thin := fun (n m : ℕ) => ∀ x ∈ block n, ((fan n x).filter fun q => q^m ≤ x).card < m\n    let trio := fun (p q x : ℕ) => ({p,q,x} : Finset ℕ)\n    let packing := fun (n k : ℕ) =>\n      ∀ (Q : Finset ℕ) (u v : ℕ → ℕ), (∀ q ∈ Q, forkAt n (u q) q (v q)) →\n      (∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Disjoint (trio (u q) q (v q)) (trio (u r) r (v r))) →\n      Q.card ≤ k\n    ∀ D n m k : ℕ, Odd n → n.Perfect → 2 ≤ m → thin n m → packing n k →\n      (targets D n).card ≤ 1 + (high D n).card + (rim D n).card + 9*m*k"
+}

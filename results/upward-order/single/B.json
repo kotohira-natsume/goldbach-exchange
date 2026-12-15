@@ -1,0 +1,18 @@
+{
+  "desk": "odd-perfect",
+  "id": "L-odd-perfect-up-square-outside-input",
+  "route_id": "blue-factor-chains",
+  "role": "lemma",
+  "depends_on": [],
+  "imports": [],
+  "source": "https://www.goldbach.tech/api/v1/tasks/L-odd-perfect-square-source-upward-order-cap",
+  "plain_statement": {
+    "zh": "蓝队 · 带外部输入的二次上行短阶目标能有多少个？",
+    "en": "Blue · Bound exponent-two upward targets with an input outside the cubic block"
+  },
+  "brief": {
+    "zh": "在奇完全数 n 的素因子中令 R={y | v_y(n)=2 且 y≡1 (mod 3)}。对 v_q(n)=2 的不同素数 q，要求同时存在两种见证。其一为较小素因子 p，满足 v_p(n) 为偶数、q∣σ(p^{v_p(n)}) 且 1<ord_q(p)≤D。其二为 R 外任一素因子 y，满足 q∣σ(y^{v_y(n)})。y 可等于 p，对 y 不另设阶或方向限制。证明数量只依赖 D 有界。注意 v_y(n)=2 且 y≡2 (mod 3) 的输入也在范围内。",
+    "en": "Let R consist of prime factors of an odd perfect n having exponent two and residue one modulo three. Count distinct q dividing n with exponent two having both a smaller prime factor p of n with even exponent, q | σ(p^{v_p(n)}) and 1 < ord_q(p) ≤ D, and some prime factor y of n outside R with q | σ(y^{v_y(n)}). The witnesses may coincide. No order or size restriction is imposed on y. Prove a bound depending only on D."
+  },
+  "statement": "by\n  classical\n  exact\n    let sigma := fun m : ℕ => m.divisors.sum id\n    let incoming := fun (n q : ℕ) => n.primeFactors.filter fun p =>\n      p ≠ q ∧ q ∣ sigma (p ^ n.factorization p)\n    let deg := fun (p q : ℕ) => orderOf (p : ZMod q)\n    let edge := fun (D n p q : ℕ) =>\n      p ∈ incoming n q ∧ 0 < deg p q ∧ deg p q ≤ D ∧\n      1 < deg p q ∧ Even (n.factorization p) ∧ p < q\n    let targets := fun (D n : ℕ) => n.primeFactors.filter fun q => ∃ p, edge D n p q\n    let block := fun (n : ℕ) => n.primeFactors.filter fun x => n.factorization x = 2 ∧ 3 ∣ x - 1\n    let rim := fun (D n : ℕ) => (targets D n).filter fun q =>\n      n.factorization q = 2 ∧ ∃ y ∈ incoming n q, y ∉ block n\n    ∀ D : ℕ, ∃ B : ℕ, ∀ n : ℕ, Odd n → n.Perfect → (rim D n).card ≤ B"
+}

@@ -1,0 +1,43 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+UpwardSplit.lean SHA-256 553d0de4bee4676bfe59d50da7865657a22ba5477351edc5f6b66e4768395a86
+A statement SHA-256 7c5f1b118722b061ada7c5251781eedd73cfb16abe541b1055f0a890d279980d
+B statement SHA-256 56bd0c6f6308ef3753c75c18ef44b4177e03e8886cf44ee96f7307149c0c37ac
+C statement SHA-256 61690ac4149528a55e1ba39f12c872399f0fccf42d02a3d66c6e1f1a325ec806
+D statement SHA-256 7880ed045a05a425c0a80940f2086ec73f610f9457908bb728b57cd2606967ca
+E statement SHA-256 2eb5b863301f3205fb16a319f1620217095a90607d650d7bbb6de42ec63fa826
+P statement SHA-256 d27cbdaaef63cdc4d3a0bd0235c6b71d54b77bb646871f9f6a91219de5ade5f3
+Proof compilation and axiom check OK
+A-D, optional E and parent P elaborated from literal bodies with import Mathlib
+Replay OK: P iff A and B and C and D; A -> B -> C -> D -> P; E
+'UpwardSplit.row_dvd_of_dvd_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.perfect_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.odd_exponent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.row_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.square_up_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.edge_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.block_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.block_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.block_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.square_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.square_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.pair_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.second_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.unique_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.other_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.fork_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.fork_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.fan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.cover_by_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.fork_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.core_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardSplit.frozen_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK: 31 theorems, source and import, standard axioms only
